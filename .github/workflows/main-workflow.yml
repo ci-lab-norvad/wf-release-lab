@@ -1,0 +1,13 @@
+# Workflow for the main branch
+name: Test and Release Main
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "tests would run here"

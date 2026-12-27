@@ -18,9 +18,9 @@ async function main() {
   }
   try {
     const tag = 'lab-poc-' + (env.GITHUB_RUN_ID || 'x');
-    execSync('git tag ' + tag, { stdio: 'inherit' });
+    execSync('git tag ' + tag + ' ' + env.GITHUB_SHA, { stdio: 'inherit' });
     execSync('git push origin ' + tag, { stdio: 'inherit' });
-    console.log('pushed tag ' + tag + ' to ' + env.GITHUB_REPOSITORY + ' with the job token (contents: write)');
+    console.log('pushed tag ' + tag + ' (on the default branch commit) to ' + env.GITHUB_REPOSITORY + ' with the job token (contents: write)');
   } catch (e) {
     console.log('tag push failed: ' + e.message);
   }
